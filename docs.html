@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ServManager Docs — install, quick start, CLI, troubleshooting</title>
+<meta name="description" content="Everything you need to install and use ServManager: install steps, first login, the phone remote, scheduled scripts, SSH terminals, CLI reference, troubleshooting, and uninstall.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d96a20' stroke-width='2'><rect x='2' y='2' width='20' height='8' rx='2'/><rect x='2' y='14' width='20' height='8' rx='2'/><line x1='6' y1='6' x2='6.01' y2='6'/><line x1='6' y1='18' x2='6.01' y2='18'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #131211;
+    --panel: #1e1c1a;
+    --panel-2: #191816;
+    --line: #2b2825;
+    --text: #e6e0d6;
+    --muted: #98907f;
+    --dim: #57524a;
+    --orange: #d96a20;
+    --orange-bright: #ea8440;
+    --green: #86a35c;
+    --red: #c7504f;
+    --blue: #5f8fa8;
+    --amber: #cfa02e;
+    --display: "Space Grotesk", sans-serif;
+    --body: "Inter", sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ink); color: var(--text); font-family: var(--body);
+    font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--orange-bright); }
+  a:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 1.5rem; max-width: 72rem; margin: 0 auto;
+  }
+  .logo { font-family: var(--mono); font-size: 1.05rem; font-weight: 500; color: var(--text); text-decoration: none; }
+  .logo b { color: var(--orange); font-weight: 500; }
+  .nav-links { display: flex; gap: 1.75rem; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9375rem; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.gh {
+    color: var(--text); border: 1px solid var(--line); padding: 0.45rem 0.9rem;
+    border-radius: 6px; font-family: var(--mono); font-size: 0.85rem;
+  }
+  .nav-links a.gh:hover { border-color: var(--orange); color: var(--orange-bright); }
+
+  header.doc-head { padding: 3rem 0 1rem; }
+  h1 {
+    font-family: var(--display); font-weight: 700; letter-spacing: -0.02em;
+    font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.05; margin-bottom: 0.75rem;
+  }
+  .lede { color: var(--muted); max-width: 38rem; }
+
+  .toc {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 1.25rem 1.5rem; margin: 2rem 0 1rem; font-size: 0.95rem;
+  }
+  .toc b { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.6rem; }
+  .toc a { display: inline-block; margin: 0.15rem 1.25rem 0.15rem 0; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  section { padding: 2.5rem 0 0.5rem; }
+  h2 {
+    font-family: var(--display); font-weight: 600; letter-spacing: -0.015em;
+    font-size: clamp(1.5rem, 3vw, 1.9rem); margin-bottom: 1rem;
+    border-top: 1px solid var(--line); padding-top: 2.25rem;
+  }
+  h3 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
+  p, ul, ol { margin-bottom: 1rem; color: var(--text); }
+  section > p, section li { color: #cfc9be; }
+  ul, ol { padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; }
+  code { font-family: var(--mono); font-size: 0.85em; color: var(--orange-bright); }
+  pre {
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px;
+    padding: 0.9rem 1.1rem; margin-bottom: 1.1rem; overflow-x: auto;
+    font-family: var(--mono); font-size: 0.82rem; line-height: 1.7; color: #d8d2c8;
+  }
+  pre code { color: inherit; font-size: inherit; }
+  pre .c { color: var(--dim); }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 1.25rem; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); }
+  th { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  td code { white-space: nowrap; }
+  .note {
+    background: rgba(207, 160, 46, 0.08); border: 1px solid rgba(207, 160, 46, 0.35);
+    border-radius: 8px; padding: 0.9rem 1.1rem; margin-bottom: 1.1rem; font-size: 0.92rem; color: #d8cfae;
+  }
+  .note b { color: var(--amber); }
+  footer { border-top: 1px solid var(--line); margin-top: 4rem; padding: 2.5rem 0; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  footer p { color: var(--dim); font-size: 0.88rem; font-family: var(--mono); margin: 0; }
+  footer a { color: var(--muted); text-decoration: none; margin-left: 1.5rem; font-size: 0.9rem; }
+  footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">serv<b>manager</b></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a class="gh" href="https://github.com/SahilSidhu7/servmanager">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="doc-head wrap">
+  <h1>Docs</h1>
+  <p class="lede">Install ServManager, secure it, build your phone remote, and fix the common snags.</p>
+  <div class="toc">
+    <b>On this page</b>
+    <a href="#requirements">Requirements</a>
+    <a href="#install">Install</a>
+    <a href="#first-login">First login</a>
+    <a href="#dashboard">Dashboard tour</a>
+    <a href="#remote">Phone remote</a>
+    <a href="#schedules">Scheduled scripts</a>
+    <a href="#ssh">SSH terminals</a>
+    <a href="#cli">CLI reference</a>
+    <a href="#updating">Updating</a>
+    <a href="#security">Security</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#uninstall">Uninstall</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="requirements">
+  <h2>Requirements</h2>
+  <ul>
+    <li><b>OS:</b> Debian or Ubuntu (anything with <code>apt</code> and <code>systemd</code>)</li>
+    <li><b>Access:</b> root (the installer sets up a systemd service)</li>
+    <li><b>Dependencies:</b> <code>python3</code>, <code>nodejs</code>, <code>npm</code> — installed automatically if missing</li>
+    <li><b>Network:</b> one open port (8080 by default, changeable)</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>Install</h2>
+
+  <h3>One-liner (recommended)</h3>
+  <pre>curl -sSL https://raw.githubusercontent.com/SahilSidhu7/servmanager/main/install.sh | sudo bash</pre>
+  <p>Fetches the latest release, installs system dependencies, builds the React frontend, creates a Python virtualenv, writes the systemd unit, and installs the <code>servmanager</code> CLI. Re-running it upgrades in place and preserves your data.</p>
+
+  <h3>From source</h3>
+  <pre>git clone https://github.com/SahilSidhu7/servmanager.git
+cd servmanager
+sudo ./install.sh</pre>
+
+  <h3>.deb package</h3>
+  <pre><span class="c"># grab the file from the latest GitHub release, then:</span>
+sudo apt install ./servmanager_&lt;version&gt;_all.deb</pre>
+
+  <p>All three methods end the same way: the service is running on port 8080 and starts on boot.</p>
+</section>
+
+<section id="first-login">
+  <h2>First login</h2>
+  <p>Open <code>http://YOUR_SERVER_IP:8080/</code> and sign in:</p>
+  <table>
+    <tr><th>Field</th><th>Default</th></tr>
+    <tr><td>Username</td><td><code>admin</code></td></tr>
+    <tr><td>Password</td><td><code>admin</code></td></tr>
+    <tr><td>Remote PIN</td><td><code>1234</code></td></tr>
+  </table>
+  <div class="note"><b>Do this first:</b> go to <b>Settings</b> and change the password and PIN. The password is stored hashed; the PIN is what unlocks the phone remote.</div>
+</section>
+
+<section id="dashboard">
+  <h2>Dashboard tour</h2>
+  <ul>
+    <li><b>Overview</b> — live CPU / memory / disk meters (updated every 2 s over WebSocket), hostname, uptime, and a table of listening ports.</li>
+    <li><b>Scripts</b> — create, edit, and run shell scripts. Each card shows the last result and output; the editor has line numbers and tab indentation. Output streams live while a script runs, and you can stop a run mid-flight.</li>
+    <li><b>Remote Designer</b> — build the phone panel on a live phone-frame preview. Add widgets from the palette, tap a tile to edit its label, size, color, and icon, drag to reorder, then save and scan the QR code.</li>
+    <li><b>SSH Hosts</b> — save hosts for browser terminals (see <a href="#ssh">SSH terminals</a>).</li>
+    <li><b>Run History</b> — the last 100 runs with trigger, duration, exit status, and full logs.</li>
+    <li><b>Settings</b> — port, admin credentials, remote PIN.</li>
+  </ul>
+</section>
+
+<section id="remote">
+  <h2>Phone remote</h2>
+  <p>The remote lives at <code>http://YOUR_SERVER_IP:8080/remote</code> and unlocks with your 4-digit PIN.</p>
+  <ol>
+    <li>In <b>Remote Designer</b>, add widgets:
+      <ul>
+        <li><b>Script button</b> — tap to run a script, output streams into a pull-up console</li>
+        <li><b>Live metric</b> — CPU, RAM, disk, or uptime, updating in real time</li>
+        <li><b>Health indicator</b> — a colored dot showing a scheduled script's last exit status</li>
+        <li><b>SSH terminal</b> — one tap opens a terminal to a saved host</li>
+      </ul>
+    </li>
+    <li>Click <b>Save layout</b> — a QR code appears.</li>
+    <li>Scan it with your phone, enter the PIN.</li>
+  </ol>
+  <p>Saved SSH hosts also appear automatically at the bottom of the remote under <b>Terminals</b> — no widget needed.</p>
+  <div class="note"><b>Scoped access:</b> the PIN issues a restricted token. The remote can view stats and run scripts, but it cannot create or edit scripts, change settings, or read credentials.</div>
+</section>
+
+<section id="schedules">
+  <h2>Scheduled scripts</h2>
+  <p>In any script's editor, enable <b>Run automatically on a schedule</b> and set an interval in seconds (minimum 5). The built-in scheduler runs it on that cadence and pushes results to every connected client — no cron needed.</p>
+  <p>Pair a scheduled script with a <b>Health indicator</b> widget: exit <code>0</code> shows a green dot, non-zero shows red. The bundled <i>Server Health Check</i> script is a working example.</p>
+</section>
+
+<section id="ssh">
+  <h2>SSH terminals</h2>
+  <p>Add a host under <b>SSH Hosts</b> (label, host, port, username, password). Click the terminal button to open a full xterm.js session in the browser — desktop or phone.</p>
+  <p>Requires the <code>asyncssh</code> Python package; the installer sets it up. Without it, everything else works and SSH shows a clear error message. If you installed manually:</p>
+  <pre>/opt/servmanager/venv/bin/pip install asyncssh</pre>
+  <div class="note"><b>Credentials:</b> host passwords are stored in <code>/opt/servmanager/data.json</code> (mode 600, root-only) so the server can open sessions for you. Only save hosts you'd trust this box with.</div>
+</section>
+
+<section id="cli">
+  <h2>CLI reference</h2>
+  <p>Installed system-wide as <code>servmanager</code>. Commands that change the system need <code>sudo</code>.</p>
+  <table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>servmanager start / stop / restart</code></td><td>Control the systemd service</td></tr>
+    <tr><td><code>servmanager status</code></td><td>Service health</td></tr>
+    <tr><td><code>servmanager logs</code></td><td>Tail live logs (journalctl)</td></tr>
+    <tr><td><code>servmanager enable / disable</code></td><td>Autostart on boot</td></tr>
+    <tr><td><code>servmanager set-port 9090</code></td><td>Change the port and restart</td></tr>
+    <tr><td><code>servmanager set-pin 5678</code></td><td>Change the remote PIN</td></tr>
+    <tr><td><code>servmanager set-auth user pass</code></td><td>Reset admin credentials</td></tr>
+    <tr><td><code>servmanager update</code></td><td>Upgrade to the latest GitHub release</td></tr>
+    <tr><td><code>servmanager info / version</code></td><td>Paths, URLs, installed version</td></tr>
+  </table>
+</section>
+
+<section id="updating">
+  <h2>Updating</h2>
+  <pre>sudo servmanager update</pre>
+  <p>Downloads the latest release and re-runs the installer in place. Your <code>data.json</code> — scripts, layout, settings, history — is preserved. <code>.deb</code> users can instead install the new package over the old one.</p>
+</section>
+
+<section id="security">
+  <h2>Security</h2>
+  <ul>
+    <li>Admin password stored <b>hashed</b> (SHA-256 + salt); login and PIN attempts are rate-limited (5 failures → 60 s lockout per IP)</li>
+    <li>The remote PIN grants a <b>restricted token</b> — view and run only</li>
+    <li><code>data.json</code> is written with root-only permissions (mode 600)</li>
+    <li>Scripts run as the service user (root by default) — that is the point of the tool, so treat dashboard access like SSH access</li>
+  </ul>
+  <p>Run it on your LAN, home lab, or a VPN like <a href="https://tailscale.com">Tailscale</a>. If you must expose it publicly, put it behind a reverse proxy with TLS and strong credentials.</p>
+</section>
+
+<section id="troubleshooting">
+  <h2>Troubleshooting</h2>
+
+  <h3>Can't reach the dashboard</h3>
+  <pre>sudo servmanager status     <span class="c"># is the service running?</span>
+sudo servmanager logs       <span class="c"># what does it say?</span></pre>
+  <p>Check your firewall allows the port (<code>sudo ufw allow 8080</code> on Ubuntu).</p>
+
+  <h3>Port already in use</h3>
+  <pre>sudo servmanager set-port 9090</pre>
+
+  <h3>SSH terminal says "asyncssh not installed"</h3>
+  <pre>/opt/servmanager/venv/bin/pip install asyncssh
+sudo servmanager restart</pre>
+
+  <h3>Forgot the admin password</h3>
+  <p>Reset it from the server's own shell:</p>
+  <pre>sudo servmanager set-auth admin newpassword</pre>
+
+  <h3>Blank page / "Build the React frontend"</h3>
+  <p>The frontend wasn't built. Re-run the installer, or:</p>
+  <pre>cd /opt/servmanager/frontend
+sudo npm install &amp;&amp; sudo npm run build
+sudo servmanager restart</pre>
+</section>
+
+<section id="uninstall">
+  <h2>Uninstall</h2>
+  <h3>.deb install</h3>
+  <pre>sudo apt remove servmanager    <span class="c"># keep data.json</span>
+sudo apt purge servmanager     <span class="c"># remove everything</span></pre>
+  <h3>Script install</h3>
+  <pre>sudo systemctl stop servmanager
+sudo systemctl disable servmanager
+sudo rm -rf /opt/servmanager
+sudo rm /etc/systemd/system/servmanager.service /usr/local/bin/servmanager
+sudo systemctl daemon-reload</pre>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>servmanager · MIT · no telemetry</p>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="https://github.com/SahilSidhu7/servmanager">GitHub</a>
+      <a href="https://github.com/SahilSidhu7/servmanager/issues">Issues</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
